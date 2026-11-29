@@ -1,0 +1,5 @@
+modelo,grupo,reprovados_nos_testes,identificados,recall
+Perceptron próprio,sem reprovação anterior,306,73,0.2386
+Perceptron próprio,com reprovação anterior,294,146,0.4966
+MLP (100),sem reprovação anterior,306,57,0.1863
+MLP (100),com reprovação anterior,294,179,0.6088

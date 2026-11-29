@@ -1,0 +1,9 @@
+cenario,modelo,acuracia,recall_reprov,precisao_reprov,vp,fn,fp,vn
+sem_notas,Baseline (classe majoritária),0.8461538461538461,0.0,0.0,0,20,0,110
+sem_notas,"Perceptron (scikit-learn, só conferência)",0.8307692307692308,0.1,0.3333333333333333,2,18,4,106
+sem_notas,Perceptron (implementação própria),0.7769230769230769,0.4,0.32,8,12,17,93
+sem_notas,MLP (100 neurônios ocultos),0.8076923076923077,0.3,0.35294117647058826,6,14,11,99
+com_notas,Baseline (classe majoritária),0.8461538461538461,0.0,0.0,0,20,0,110
+com_notas,"Perceptron (scikit-learn, só conferência)",0.8769230769230769,0.6,0.6,12,8,8,102
+com_notas,Perceptron (implementação própria),0.8846153846153846,0.65,0.6190476190476191,13,7,8,102
+com_notas,MLP (100 neurônios ocultos),0.9,0.5,0.7692307692307693,10,10,3,107
