@@ -1,25 +1,3 @@
-"""
-Projeto Final de IA (CCC0736) - Previsão do risco de reprovação (base student-por.csv)
-
-Este script reúne TODOS os experimentos do relatório:
-  E1  Comparação na divisão oficial (random_state=42), nos dois cenários
-  E2  Repetição com 30 divisões diferentes (sementes 0 a 29)
-  E3  Arquiteturas da MLP escolhidas pela VALIDAÇÃO (treino/validação/teste)
-  E4  Variação do número de épocas do Perceptron próprio
-  E5  Efeito de balancear as classes (apenas no treino)
-  E6  Importância das variáveis por permutação, média de 20 divisões
-  E7  Curvas de aprendizado (MLP: erro por época; Perceptron: erros por época)
-  E8  Baseline adicional: regra de limiar em um único atributo (sem treino)
-  E9  Onde o modelo erra: recall por subgrupo (com e sem reprovação anterior)
-
-Cenário 1 = sem G1 e G2   |   Cenário 2 = com G1 e G2
-Classe 0 = reprovado (G3 < 10)  |  Classe 1 = aprovado (G3 >= 10)
-
-Como executar (na pasta do projeto, com o .venv ativo):
-    python experimentos.py
-Os resultados (.csv, .json e .png) são gravados na pasta "resultados".
-"""
-
 import json
 import os
 import time
@@ -59,13 +37,13 @@ def carregar():
     dados["resultado"] = (dados["G3"] >= 10).astype(int)
     return dados
 
-
+#separa em x características e y alvo que queremos prever
 def separar_xy(dados, com_notas):
     """G3 só serve para criar o alvo. G1 e G2 entram apenas no cenário 2."""
     remover = ["G3", "resultado"] + ([] if com_notas else ["G1", "G2"])
     return dados.drop(columns=remover), dados["resultado"].to_numpy()
 
-
+#prepara os dados, padroniza as variaveis 
 def novo_preprocessador(X):
     """Numéricas padronizadas + categóricas em one-hot. Sempre ajustado SÓ no treino."""
     numericas = X.select_dtypes(include="number").columns
@@ -130,6 +108,7 @@ assert (PerceptronProprio(eta=0.1, epocas=50).fit(_Xa, _ya).predict(_Xa) == _ya)
 # ----------------------------------------------------------------------------
 # 3. Métricas e utilidades
 # ----------------------------------------------------------------------------
+#avalia o desempenho do modelo 
 def metricas(y_real, y_prev):
     mc = confusion_matrix(y_real, y_prev, labels=[0, 1])
     return {
@@ -160,7 +139,7 @@ def preparar_divisao(dados, com_notas, semente):
     Xe = prep.transform(X_te)
     return X_tr, X_te, y_tr, y_te, prep, Xt, Xe
 
-
+#camada oculta de 100 neurônios
 def novo_mlp(semente, camadas=(100,)):
     return MLPClassifier(hidden_layer_sizes=camadas, max_iter=1000, random_state=semente)
 

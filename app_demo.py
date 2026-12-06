@@ -1,15 +1,3 @@
-"""
-Interface do Projeto Final de IA, integrada ao sistema já feito.
-
-Usa o MESMO código do Diário (experimentos.py): o Perceptron escrito pela equipe e a MLP, treinados com os
-30 atributos nos dois cenários (sem e com G1 e G2). Lê também as tabelas geradas pelos experimentos
-(pasta resultados) para mostrar a confiabilidade e os fatores mais importantes.
-Só usa bibliotecas que o projeto já usa (biblioteca padrão + pandas + scikit-learn).
-
-Como executar (na pasta ProjetoFinal, com o .venv ativo, depois de rodar experimentos.py uma vez):
-    python app_demo.py
-O navegador abre em http://127.0.0.1:8000  (Ctrl+C no terminal para encerrar).
-"""
 import json
 import os
 import threading

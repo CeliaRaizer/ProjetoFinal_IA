@@ -1,21 +1,3 @@
-"""
-Análise descritiva dos fatores associados à reprovação (base student-por.csv).
-
-Complementa o analise_fatores.py: em vez do PERFIL dos reprovados (quantos % dos reprovados
-têm cada característica), calcula a TAXA DE REPROVAÇÃO DENTRO DE CADA GRUPO, que responde
-diretamente à pergunta "qual a chance de reprovar neste grupo?".
-
-Para cada fator também calcula:
-  - teste qui-quadrado de independência entre o fator e o resultado (p-valor);
-  - V de Cramér (0 = nenhuma associação; 1 = associação perfeita), que mede a FORÇA.
-Para as faltas (absences, 24 valores diferentes) usa o teste de Mann-Whitney.
-
-Associação não é causa: os números mostram com o que a reprovação anda junto, não o que a provoca.
-
-Executar na pasta do projeto:   python analise_fatores_taxas.py
-Gera:  resultados/fatores_taxas_por_grupo.csv  e  resultados/fatores_associacao.csv
-"""
-
 import os
 
 import numpy as np
